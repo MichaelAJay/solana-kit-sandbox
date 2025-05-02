@@ -45,8 +45,8 @@ const generateTransferCheckedInstruction = async ({ source, destinationAddress, 
         const mint = solKit.address(config.mintAddress);
         // Derive the atas
         const [sourceAtaAddress] = await solToken.findAssociatedTokenPda({ owner: source.address, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
-        // const [destinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destinationAddress, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
-        const destinationAtaAddress = solKit.address(myOffMintATA);
+        const [destinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destinationAddress, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
+        // const destinationAtaAddress = solKit.address(myOffMintATA);
         // console.log('src', source.address, 'ata', sourceAtaAddress);
         // console.log('destination', destinationAddress, 'ata', destinationAtaAddress);
 
