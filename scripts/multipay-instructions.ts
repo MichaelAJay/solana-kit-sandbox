@@ -17,16 +17,16 @@ const INVOICE_PAYMENTS = {
 
 // amount should be in indivisible amount (akin to satoshis)
 export const transferInstructions = [
-    { target: TransferTarget.BP, type: TransferType.SOL, amount: 66033000 },
+    // { target: TransferTarget.BP, type: TransferType.SOL, amount: 10000000 },
     // { target: TransferTarget.BP, type: TransferType.SOL, amount: Math.floor(478234000/2.5) },
     // { target: TransferTarget.NON_BP, type: TransferType.SPL, amount: 10 },
-    // { target: TransferTarget.BP, type: TransferType.SPL, amount: 50000000/2 },
+    { target: TransferTarget.BP, type: TransferType.SPL, amount: 10000000 },
     // { target: TransferTarget.BP, type: TransferType.SPL, amount: 50000000/2 },
     // { target: TransferTarget.BP, type: TransferType.SPL_UNCHECKED, amount: 10000 },
     // { target: TransferTarget.BP, type: TransferType.SPL_UNCHECKED, amount: 10000 }
 ];
 
-export const memo = '3LrRusofL3TSP93qojuPgo41Ey3YCViMGKdSBDoeXH3eocpSkdiSw9uxFM';
+export const memo = 'fpaDGzzbAKv1VAURD2tVf5Dwd9RZmwcLMm5e1ePzz7wsv1sVE2oQbz93ZdHJ';
 export const sendMemo = true;
 
 export const Functionality = {
@@ -38,5 +38,5 @@ export const Functionality = {
 type FunctionalityType = typeof Functionality[keyof typeof Functionality];
 
 // export const functionality: FunctionalityType = Functionality.GET_UNSIGNED_TRANSACTION_MESSAGE;
-export const functionality: FunctionalityType = Functionality.GET_SIGNED_TRANSACTION_MESSAGE;
-// export const functionality: FunctionalityType = Functionality.PAY;
+// export const functionality: FunctionalityType = Functionality.GET_SIGNED_TRANSACTION_MESSAGE;
+export const functionality: FunctionalityType = Functionality.PAY;

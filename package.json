@@ -10,7 +10,10 @@
     "start": "node dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "script": "ts-node",
-    "multipay": "ts-node scripts/multipay.ts"
+    "multipay": "ts-node scripts/multipay.ts",
+    "testnetpay": "ts-node scripts/multipay-testnet.ts",
+    "getcreateata": "ts-node scripts/get-create-ata.ts",
+    "recovernestedfunds": "ts-node scripts/recover-nested-associated-token.ts"
   },
   "author": "",
   "license": "ISC",

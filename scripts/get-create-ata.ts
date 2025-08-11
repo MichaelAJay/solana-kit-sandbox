@@ -5,11 +5,14 @@ import { payerPrivateKey } from '../config/secrets';
 
 const config = {
     env: 'dev',
+    // url: 'api.mainnet-beta.solana.com',
     url: 'api.devnet.solana.com',
     feePayerPrivateKey: payerPrivateKey,
     decimals: 6,
-    mint: '33mppJgqTnSkumFDPUTbTUquejR7Lxyzevh5LxQpqvPF',
-    target: '5pyaoUk8GZnS3Pfs3JUFChx7jkB5RCNS9y6jJ6bjSHoT',
+    // mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', // prod mint
+    mint: 'GyzJqvgPYuPnzKew7UZR517wgRR8U16PxHWWgef4fbgs',
+    // target: '6wMFtQiYQESY4UichWdyCbjuHjDEapw19uEsuHxFVkFB', // legitimate
+    target: 'J6duDTMFGLehTenoP4Xmbc3FumgjpDdcbmnrVnR49NWe', // already an ata
 };
 const bs58Encoder = solKit.getBase58Encoder();
 
@@ -32,10 +35,19 @@ const bs58Encoder = solKit.getBase58Encoder();
         const mintAddress = solKit.address(mint);
         const owner = solKit.address(target);
 
+        // const getAccountInfo = await rpc.getAccountInfo(owner).send();
+        // console.log(getAccountInfo);
+
         // Check for existence
         const parsedTokenAccountsByOwner = await rpc.getTokenAccountsByOwner(owner, {
             mint: mintAddress
         }, { encoding: 'base64' }).send();
+
+        // @ts-ignore
+        console.log(parsedTokenAccountsByOwner);
+        for (const value of parsedTokenAccountsByOwner.value) {
+            console.log(value.account)
+        }
         
         // Test: Create ATA
         const [destinationAta] = await solToken.findAssociatedTokenPda({
@@ -44,11 +56,11 @@ const bs58Encoder = solKit.getBase58Encoder();
             mint: mintAddress
         });
         console.log(destinationAta);
-        if (parsedTokenAccountsByOwner) {
-            const answer = parsedTokenAccountsByOwner.value[0].pubkey;
-            console.log(answer, answer === destinationAta);
-            return;
-        }
+        // if (parsedTokenAccountsByOwner) {
+        //     const answer = parsedTokenAccountsByOwner.value[0].pubkey;
+        //     console.log(answer, answer === destinationAta);
+        //     return;
+        // }
         const createAssociatedTokenIdempotentInstruction = solToken.getCreateAssociatedTokenIdempotentInstruction({
             payer: feePayer,
             owner,

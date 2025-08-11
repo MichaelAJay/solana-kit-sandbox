@@ -18,7 +18,10 @@ export const config = {
     mintAuthority: '3v1MBkq73yuitDZKtje2RkZUuVtg6KA2jNgz8EcbqiS7',
     decimals: 6,
     memo,
-    sendMemo
+    sendMemo,
+    // overrideDestination: solKit.address('7ESs6rgq5wtiMyVeiZxMyJr8mWBvG4UbuQhdFfwG5FEF'), // unknown
+    // overrideDestination: solKit.address('C43oyfwf9ZW6PiTxEdms2CfGGP4RVTcmgJWbdGGCp4oD'), // bp test,
+    overrideDestination: solKit.address('yoNTnbkCS7Xx23eDigqS5DhhuoNfmtGBx8ZPMRvMiub'), // personal devnet
 }
 
 const ataAddressExample = solKit.address("J6duDTMFGLehTenoP4Xmbc3FumgjpDdcbmnrVnR49NWe");
@@ -31,9 +34,10 @@ const myOffMintATA = '655uiPSN45Qwu58SNbh3GJV9YGHgV1NzcJPniBEPnYW2';
 const generateTransferSolInstruction = ({ source, destinationAddress, amount }:
     {source: solKit.KeyPairSigner<string>; destinationAddress: solKit.Address<string>; amount: number}
 ) => {
+    const destination = config.overrideDestination || destinationAddress;
     return solSystem.getTransferSolInstruction({
         amount,
-        destination: destinationAddress,
+        destination,
         // destination: ataAddressExample,
         source
       })
@@ -46,6 +50,8 @@ const generateTransferCheckedInstruction = async ({ source, destinationAddress, 
         // Derive the atas
         const [sourceAtaAddress] = await solToken.findAssociatedTokenPda({ owner: source.address, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
         const [destinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destinationAddress, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
+        const [doubleDestinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destinationAtaAddress, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
+        console.log('destination', destinationAtaAddress, 'double', doubleDestinationAtaAddress);
         // const destinationAtaAddress = solKit.address(myOffMintATA);
         // console.log('src', source.address, 'ata', sourceAtaAddress);
         // console.log('destination', destinationAddress, 'ata', destinationAtaAddress);
@@ -54,10 +60,17 @@ const generateTransferCheckedInstruction = async ({ source, destinationAddress, 
             source: sourceAtaAddress,
             mint,
             destination: destinationAtaAddress,
+            // destination: doubleDestinationAtaAddress,
             authority: solKit.address(config.mintAuthority),
             amount,
             decimals: config.decimals
         })
+        // return solToken.getTransferInstruction({
+        //     source: sourceAtaAddress,
+        //     destination: doubleDestinationAtaAddress,
+        //     authority: solKit.address(config.mintAuthority),
+        //     amount
+        // })
 }
 
 const generateTransferInstruction = async ({ source, destinationAddress, amount }:
