@@ -22,6 +22,7 @@ export const config = {
     // overrideDestination: solKit.address('7ESs6rgq5wtiMyVeiZxMyJr8mWBvG4UbuQhdFfwG5FEF'), // unknown
     // overrideDestination: solKit.address('C43oyfwf9ZW6PiTxEdms2CfGGP4RVTcmgJWbdGGCp4oD'), // bp test,
     overrideDestination: solKit.address('yoNTnbkCS7Xx23eDigqS5DhhuoNfmtGBx8ZPMRvMiub'), // personal devnet
+    // overrideDestination: solKit.address('5KcteUEQSPN5iopNNHPaprrthGNcfXsqxVrNpxz7HStV')
 }
 
 const ataAddressExample = solKit.address("J6duDTMFGLehTenoP4Xmbc3FumgjpDdcbmnrVnR49NWe");
@@ -31,14 +32,16 @@ const bs58Encoder = solKit.getBase58Encoder();
 const bs58Decoder = solKit.getBase58Decoder();
 const myOffMintATA = '655uiPSN45Qwu58SNbh3GJV9YGHgV1NzcJPniBEPnYW2';
 
-const generateTransferSolInstruction = ({ source, destinationAddress, amount }:
+const generateTransferSolInstruction = async ({ source, destinationAddress, amount }:
     {source: solKit.KeyPairSigner<string>; destinationAddress: solKit.Address<string>; amount: number}
 ) => {
     const destination = config.overrideDestination || destinationAddress;
+    const [destinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destination, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint: solKit.address(config.mintAddress) });
     return solSystem.getTransferSolInstruction({
         amount,
-        destination,
+        // destination: destinationAtaAddress,
         // destination: ataAddressExample,
+        destination: destinationAddress,
         source
       })
 }
@@ -53,8 +56,6 @@ const generateTransferCheckedInstruction = async ({ source, destinationAddress, 
         const [doubleDestinationAtaAddress] = await solToken.findAssociatedTokenPda({ owner: destinationAtaAddress, tokenProgram: solToken.TOKEN_PROGRAM_ADDRESS, mint });
         console.log('destination', destinationAtaAddress, 'double', doubleDestinationAtaAddress);
         // const destinationAtaAddress = solKit.address(myOffMintATA);
-        // console.log('src', source.address, 'ata', sourceAtaAddress);
-        // console.log('destination', destinationAddress, 'ata', destinationAtaAddress);
 
         return solToken.getTransferCheckedInstruction({
             source: sourceAtaAddress,
@@ -154,7 +155,7 @@ const pay = async ({ transferInstructions, feePayer, latestBlockhash }:
     const sendAndConfirmTransaction = solKit.sendAndConfirmTransactionFactory({ rpc, rpcSubscriptions });
     const signature = solKit.getSignatureFromTransaction(signedTransactionMessage);
     console.log('signed not sent', signature);
-    await sendAndConfirmTransaction(signedTransactionMessage, { commitment: 'confirmed' });
+    await sendAndConfirmTransaction(signedTransactionMessage, { commitment: 'confirmed', skipPreflight: true });
     return signature;
 }
 

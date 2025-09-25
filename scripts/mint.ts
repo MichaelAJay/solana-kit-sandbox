@@ -12,7 +12,6 @@ const config = {
 };
 const bs58Encoder = solKit.getBase58Encoder();
 
-// Self-invoking async function to allow top-level await
 (async () => {
   try {
     // Setup

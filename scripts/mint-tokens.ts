@@ -3,17 +3,22 @@ import * as solToken from '@solana-program/token';
 import { pipe } from '@solana/functional';
 import { payerPrivateKey } from '../config/secrets';
 
+// new token as of 22 sept 25
+const NEW_TOKEN = 'DGDrMH6HgkMvedH9MqWuXRUmD6VRkhbS8BQfCJrv12XU';
+const NEW_TARGET_ATA = '';
+
 const config = {
     env: 'dev',
     url: 'api.devnet.solana.com',
     feePayerPrivateKey: payerPrivateKey,
     decimals: 6,
-    mint: '33mppJgqTnSkumFDPUTbTUquejR7Lxyzevh5LxQpqvPF',
+    // mint: '33mppJgqTnSkumFDPUTbTUquejR7Lxyzevh5LxQpqvPF',
+    mint: NEW_TOKEN,
     targetAta: 'BBBGCUHgh5i75rw4vhdYSe3mHHvMUbUukCEcqUYLuNJP'
 };
 const bs58Encoder = solKit.getBase58Encoder();
 
-(async () => {
+export const mintTokens = async (config) => {
     try {
         const {
             env,
@@ -58,4 +63,8 @@ const bs58Encoder = solKit.getBase58Encoder();
     } catch (err) {
         console.error(err);
     }
+}
+
+(async () => {
+    await mintTokens(config);
 })()

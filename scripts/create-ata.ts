@@ -9,7 +9,8 @@ const config = {
     feePayerPrivateKey: payerPrivateKey,
     decimals: 6,
     mint: 'GyzJqvgPYuPnzKew7UZR517wgRR8U16PxHWWgef4fbgs',
-    target: 'Av9yqw4ACAwETSFR2Vpp25qNufqG7kvU9ziRKsbeK8J9',
+    // target: 'Fmfv9ePkHXZWJ99XxaieCXuy7cEdes1KZ97pgmgfKUC1',
+    target: 'J6duDTMFGLehTenoP4Xmbc3FumgjpDdcbmnrVnR49NWe'
 };
 const bs58Encoder = solKit.getBase58Encoder();
 

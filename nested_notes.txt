@@ -1,0 +1,47 @@
+Our structure
+bitpay account: // represented by walletKeypair
+{
+  lamports: 10000000000,
+  atas: [
+    // atas[0] is USDT acct
+    {
+      // ownerTokenMintAddress
+      mint: "9pcMdTmsMDZZ5Y6qY5mtXDWsKvpD1mrhj3zYqsWtSNaV",
+      state: "initialized",
+      // ownerAssociatedAccountAddress
+      pubkey: "3X241RtvxftdcD8bHAGFpy9RR1M2aozkT9XdnK3GKNWv",
+      amount: 0,
+      // atas[0].atas[0] is nested Wormhole Tether account
+      atas: [
+        {
+          // nestedTokenMintAddress
+          mint: "AUqnNwYx19B2dTNfR2skUnbKb9smAxbWp8yAEoVV79KJ",
+          state: "initialized",
+          // nestedAssociatedAccountAddress
+          pubkey: "GHqRvQkPVwrFdLdToyQMzuuK4x91W7Di4oGoChDBs432",
+          amount: 100000,
+          atas: [
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+Intended recipient:
+{
+    // note: IS FUNDED
+  lamports: 10000000000,
+  atas: [
+    // Note: IS INITIALIZED
+    {
+      mint: "AUqnNwYx19B2dTNfR2skUnbKb9smAxbWp8yAEoVV79KJ",
+      state: "initialized",
+      // destinationAssociatedAccountAddress
+      pubkey: "22fwWxsRMMXERcohW1674jfApCTMHQS9GZCNNkuaTuHF",
+      amount: 0,
+      atas: [
+      ],
+    },
+  ],
+}
