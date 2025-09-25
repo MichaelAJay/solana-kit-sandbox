@@ -43,13 +43,17 @@ const getRandomTransactionInstruction = async (
 
     const ERROR_SOL_AMT = BigInt(2288485858700);
     const ERROR_TOKEN_AMT = BigInt(1000000000000000);
+    // The higher this factor is, the less likely it is to take effect. A factor of 1 will DEFINITELY create the attack. 
+    // The chance is 1:factor
     const ATTACK_RANDOMIZER_FACTOR = 50;
     const attackRandomizer = Math.ceil(Math.random() * ATTACK_RANDOMIZER_FACTOR);
 
     switch (randomNumber) {
+        // Send SOL
         case 1: {
-            const randomIndex = Math.floor(Math.random() * 2);
-            const destinations = [destinationAddress, destinationAddress];
+            // Send SOL to the destination address OR its ATA OR, if ours, the nested ATA
+            const randomIndex = Math.floor(Math.random() * (possibleAtaTargets.length + 1));
+            const destinations = [destinationAddress, ...possibleAtaTargets];
 
             // Create SOL transfer instruction
             const randomSolAmount = attackRandomizer === ATTACK_RANDOMIZER_FACTOR ? ERROR_SOL_AMT : BigInt(Math.floor(Math.random() * (1_000_000 - 1_000 + 1)) + 1_000);
@@ -107,9 +111,13 @@ const getRandomTransactionInstruction = async (
     const rpc = solKit.createSolanaRpc(`http${url}`);
     const rpcSubscriptions = solKit.createSolanaRpcSubscriptions(`ws${url}`);
     const payerKeypair = await solKit.createKeyPairSignerFromBytes(Uint8Array.from(secretKeys.payer));
-    const randomNumberOfTargetAddresses = Math.ceil(Math.random() * 4);
+    
+    // Increase TARGET_ADDRESS_FACTOR to increase the upper bound of randomNumberOfTargetAddresses
+    const TARGET_ADDRESS_FACTOR = 4;
+    const randomNumberOfTargetAddresses = Math.ceil(Math.random() * TARGET_ADDRESS_FACTOR);
     console.log('Random number of target addresses', randomNumberOfTargetAddresses);
 
+    // Random addresses - the higher the TARGET_ADDRESS_FACTOR, the higher the LIKELIHOOD of getting ours
     const randomAddresses = [...validAddresses, ...(new Array(randomNumberOfTargetAddresses).fill(targetAddress))];
 
     const instructions = await Promise.all(
